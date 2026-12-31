@@ -1,0 +1,113 @@
+/* Shared type, palette and navigation */
+:root {--paper:#f5f5f1;--bg:var(--paper);--ink:#161618;--accent:#bc271b;--teal:var(--accent);--orange:var(--accent);--muted:#565657;--line:#c4c4bf;--soft:#eaeae6;--signal:#fa3928;--type:"Courier New",monospace}
+html[data-night],.av-demo,.lab,.learning,.result-hero,.project,.av-cs .diagram,.crypto-card,.crypto-channel,.crypto-status,.code,.summary-panel {
+ --paper:#101012;--bg:#101012;--ink:#f6f5ef;--accent:#ff7566;--teal:var(--accent);--muted:#c0bfc3;--line:#49494d;--panel:#19191c;--soft:#232327;
+ color:var(--ink);background:var(--paper)
+}
+body{background:var(--paper);color:var(--ink)}
+.site-header-main{gap:18px;min-height:78px}
+.site-brand,.site-brand span,.site-navigation,.page-navigation,.eyebrow,.mono,.section-label,.image-top,.image-bottom,.hero-meta,.hero-index,.skills li,.av-mode,.av-label,.av-tabs button{
+ font:700 13px/1.5 var(--type);letter-spacing:.035em;text-transform:uppercase
+}
+.site-brand{gap:10px;font-size:16px}
+.site-brand:before{content:'';width:13px;height:13px;background:var(--signal);border-radius:50%}
+.site-brand span{padding-left:12px}
+.site-navigation,.page-navigation{gap:6px 20px}
+.site-navigation{margin-left:auto}
+.av-mode{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:30px;background:none;color:var(--ink);padding:8px 13px;cursor:pointer}
+.av-mode:before{content:'';border-radius:50%;width:12px;height:12px;border:1px solid;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.av-mode:hover{border-color:var(--accent)}
+h2,h3{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.045em}
+.hero,.home-hero,.hero-side,.hero-copy,.hero-aside,section>div{min-width:0}
+.hero,.home-hero{background:radial-gradient(#88888837 .85px,transparent 1px) 0 0 / 16px 16px}
+.hero h1,.home-hero h1{margin:22px 0}
+.av-title{position:relative}
+.av-title>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.av-title canvas{display:block;width:100%;height:auto}
+.eyebrow,.section-label{color:var(--accent)}
+.text-link,.arrow-link,.electrical-portfolio .button,.av-link{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);border:0;border-radius:40px;padding:14px 24px;font:700 14px/1.45 var(--type);text-decoration:none;text-transform:uppercase}
+.arrow-link span{color:inherit}
+.text-link:hover,.arrow-link:hover,.av-link:hover,.electrical-portfolio .button:hover{background:#ff513f;color:#121212}
+.av-home .home-hero{display:block;text-align:center;background:none;padding:48px 5%}
+.av-home .home-hero .eyebrow{text-align:left}
+.av-home .av-title{background:radial-gradient(#88888855 .9px,transparent 1px) center/15px 15px;padding:3% 0}
+.av-home .intro{max-width:800px;margin:18px auto 26px}
+.av-home .hero-aside{max-width:790px;margin:auto;padding:0;border:0}
+.av-home .subject-list{justify-content:center;margin-top:28px}
+.av-home .subject-grid{display:flex;flex-direction:column;gap:0;counter-reset:item}
+.av-home .subject-card{display:grid;grid-template-columns:minmax(0,1fr) 32%;border:none;border-top:1px solid var(--line);padding:32px 0;align-items:center;gap:30px;counter-increment:item}
+.av-home .subject-copy{grid-area:1/1;padding:0}
+.av-home .subject-copy .eyebrow:before{content:"0" counter(item) " / "}
+.av-home .project-image{grid-area:1/2;height:240px}
+.av-home .subject-copy h3{font-size:clamp(30px,4vw,62px);line-height:1.1}
+.av-home .computing-card{background:none;color:inherit}
+.av-home .computing-card .subject-copy>p:not(.eyebrow){color:inherit}
+.av-home .computing-card .skills li{border-color:currentColor}
+.av-home .computing-card .subject-copy .eyebrow,.av-home .computing-card a:hover{color:inherit}
+.av-home .computing-image,.computing-image .code-visual,.av-home .subject-card:last-child .project-image{background:#101012!important;color:#ff7566!important}
+.code-caption,.computing-image .code-visual{color:#f6f5ef!important}
+.computing-image svg{filter:grayscale(1)}
+.about-section,.analysis,.formula,pre{background:var(--soft)}
+.hero-image,.project-image,.expand,.dialog-content .diagram{background:#efefeb;color:#19191b;border-color:#cbcbc6}
+.hero-image{transform:none}
+.electrical-portfolio .learning{background:#101012;color:#f5f5ef}
+.learning .section-label{color:#ff7566}.learning p{color:#ccc}
+.learning details,.equations{border-color:#555}
+.electrical-portfolio .callout-number{background:#b32419;color:white;border-color:white}
+.electrical-portfolio dialog .diagram{color:#171719}
+.result-hero,.lab,.subject-card{border-radius:0}
+.result-hero .eyebrow{color:var(--accent)}.result-hero p:last-child{color:#ddd}
+.lab input{accent-color:var(--signal)}.lab svg{background:#151517}
+.lab svg [stroke="#c4f570"]{stroke:#ff6555}
+.visual,.crypto-status,.crypto-channel,.code,.summary-panel,.crypto-card textarea{background:#19191c;color:#f6f5ef}
+.visual-top,.flow,.tag{color:var(--muted)}
+.tag,.mini,.crypto-toolbar select,.crypto-card textarea,.demo-controls button,.button.secondary,.slots span{border-color:#818186}
+.cell,.legend i{border-radius:50%}.cell{background:#46464a}.wall{background:#101012}.visited,.legend .v{background:#939396}
+.path{background:#ff4435;box-shadow:0 0 9px #ff342680}.start,.target{background:#fff}
+.mini:hover,.slots .filled{background:#38383c}.slots span,.slots .filled{color:#ffaf9d}
+.map-study i{background:#a8a8a8}.map-study .mwall{background:#242428}
+.tier-bar span{background:#333}.tier-bar .active{background:var(--accent)}
+.av-cs .button:not(.secondary){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.av-cs .crypto-toolbar select{background:var(--paper)}
+.av-cs .crypto-error{color:var(--accent)!important}
+.av-demo{display:flex;align-items:center;gap:5%;padding:65px 5%}
+.av-demo>div{flex:1;min-width:0}
+.av-demo canvas{width:100%;display:block}
+.av-label{color:var(--accent)}
+.av-demo h2{font-size:clamp(46px,6vw,85px);margin:20px 0}
+.av-demo p{color:var(--muted)}
+.av-tabs button{border:1px solid #777;background:transparent;color:white;padding:11px 18px;cursor:pointer;border-radius:4px;margin:0 7px 12px 0}
+.av-tabs button[aria-pressed=true]{background:#ff503f;color:black;border-color:#ff503f}
+.av-result{font:14px var(--type);margin:6px 0 18px}
+.av-demo a{font:700 14px var(--type);color:var(--accent)}
+@media(max-width:1100px){
+.site-header-main{display:grid;grid-template-columns:1fr auto;padding:16px 0 6px;gap:6px}
+.site-navigation{grid-column:1/-1;margin:0}
+.av-mode{grid-area:1/2}
+}
+@media(max-width:720px){
+.site-header .site-brand span,.site-header .site-navigation,.site-header .page-navigation,.av-mode{font-size:11px}
+.site-header .site-navigation,.site-header .page-navigation{gap:0 14px}
+.site-brand{gap:6px}.site-brand span{padding-left:6px}.av-mode{padding:7px 9px}
+.av-home .subject-card{display:flex;flex-direction:column-reverse;align-items:stretch;gap:16px}
+.av-home .project-image{height:215px}
+.av-demo{flex-direction:column;align-items:stretch;padding:42px 5%;gap:20px}
+.av-home .home-hero{padding:30px 5%}.av-title canvas{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.av-mode[hidden]{display:none}
+.av-home .hero-aside>p{color:var(--muted);max-width:none}
+.av-home .computing-card .subject-copy>.eyebrow{color:var(--accent)}
+.av-home .computing-card .subject-copy>p:not(.eyebrow){color:var(--muted)}
+.av-home .computing-card .skills li{border-color:var(--line)}
+.av-home .subject-copy .skills{margin:18px 0}
+.av-home .subject-copy a:focus-visible,.av-demo button:focus-visible,.av-mode:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.av-home .subject-copy h3 a:hover{color:var(--accent);text-decoration:none}
+.av-home .code-visual svg{height:auto;max-height:175px}
+.av-cs .hero,.electrical-portfolio .hero,.home-hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.electrical-portfolio .zoom-label{color:var(--ink)}
+.electrical-portfolio .hero-image .image-top,.electrical-portfolio .hero-image .image-bottom{color:#333}
+.av-cs .crypto-card .button:not(.secondary){background:#ff7566;color:#101012}
+@media(max-width:850px){.av-cs .hero,.electrical-portfolio .hero,.home-hero{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:410px){.site-header .site-brand span{font-size:10px;letter-spacing:0}.site-header .site-brand{font-size:13px;gap:4px}}
+@media print{.av-title canvas,.av-mode{display:none}.av-title>span{position:static;clip-path:none;width:auto;height:auto}}
