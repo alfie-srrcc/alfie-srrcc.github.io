@@ -111,3 +111,9 @@ h2,h3{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.045em}
 @media(max-width:850px){.av-cs .hero,.electrical-portfolio .hero,.home-hero{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(max-width:410px){.site-header .site-brand span{font-size:10px;letter-spacing:0}.site-header .site-brand{font-size:13px;gap:4px}}
 @media print{.av-title canvas,.av-mode{display:none}.av-title>span{position:static;clip-path:none;width:auto;height:auto}}
+
+.av-home .av-security .project-image{background:#101012}
+@media(min-width:1101px) and (max-width:1290px){
+ .site-header .site-navigation{font-size:12px;gap:12px}
+ .site-header .site-brand span{font-size:12px}
+}
