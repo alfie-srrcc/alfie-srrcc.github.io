@@ -107,6 +107,8 @@
   let selected=0,mode='heat',zoom=false,view=[0,0,W,H];
   const room=()=>rooms[selected];
   rooms.forEach((R,i)=>{calc(R);$('room').add(new Option(R.name,i))});
+  const baseline=field.slice();
+  const value=i=>mode==='retained' ? (baseline[i] ? 2.2*field[i]/baseline[i] : 0) : field[i];
   function draw(){
     const [x,y,w,h]=room().rect;
     const factor=zoom?Math.max((w+18)/W,(h+18)/H):1;
@@ -115,17 +117,17 @@
     svg.innerHTML=vectors(selected,$('desk').checked,mode==='plan');
     canvas.width=W;canvas.height=H;
     const img=g.createImageData(W,H),data=img.data;
-    const palette=palettes[mode==='light'?1:0],lines=$('lines').checked&&mode!=='plan';
+    const palette=palettes[mode==='light'||mode==='retained'?1:0],lines=$('lines').checked&&mode!=='plan';
     for(let j=0;j<H;j++){
       const py=Math.floor(view[1]+j*factor);
       if(py<0||py>=H)continue;
       for(let i=0;i<W;i++){
         const px=Math.floor(view[0]+i*factor);
         if(px<0||px>=W)continue;
-        const idx=py*W+px,k=4*(j*W+i),v=field[idx];
+        const idx=py*W+px,k=4*(j*W+i),v=value(idx);
         if(!v&&owners[idx]===0)continue;
         const colour=mode==='plan'?[37,39,46]:palette[Math.min(220,Math.round(v*100))];
-        const border=lines&&(Math.floor(v*3)!==Math.floor(field[idx-1]*3)||Math.floor(v*3)!==Math.floor(field[idx-W]*3));
+        const border=lines&&(Math.floor(v*3)!==Math.floor(value(idx-1)*3)||Math.floor(v*3)!==Math.floor(value(idx-W)*3));
         for(let a=0;a<3;a++)data[k+a]=colour[a]*(border ? .57 : 1);
         data[k+3]=255;
       }
@@ -193,7 +195,9 @@
     update();
   };
   function changeView(next){
-    mode=next;shell.dataset.mode=mode;
+    mode=next;
+    $('max').textContent=mode==='retained'?'100% of original at each point':'Bright · relative';
+    shell.dataset.mode=mode;
     root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.view)));
     for(const sel of ['.ol-map','.ol-model','.ol-foot'])root.querySelector(sel).hidden=photo();
     root.querySelector('.ol-scale').hidden=photo()||mode==='plan';
@@ -202,13 +206,13 @@
 
     original.src=mode==='plot'?'false.png':'lit.png';
     original.alt=mode==='plot'?'Original open office false-colour calculation':'Original DIALux plan';
-    $('note').textContent=mode==='plot'?'Original DIALux false-colour plot for the open office. Notice the lower levels near the edges.':'Original DIALux luminaire layout and calculated illuminance contours.';
+    $('note').textContent=mode==='plot'?'Original DIALux false-colour plot for the open office. ':'My DIALux layout shows the fittings and calculated illuminance contours. Select “Test fittings” to dim rooms or switch individual lights off.';
     record.textContent='Reference only. Changes in the simulation do not alter this drawing.';
   }
   root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>changeView(b.dataset.view));
   $('reset').onclick=()=>{
     rooms.forEach(R=>{R.dim=100;R.lights.forEach(l=>l.on=true);calc(R)});
-    zoom=false;selected=0;$('desk').checked=$('lines').checked=true;changeView('heat');
+    zoom=false;selected=0;$('desk').checked=$('lines').checked=true;changeView('retained');
   };
-  changeView('heat');
+  changeView('original');
 })();

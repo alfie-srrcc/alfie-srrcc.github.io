@@ -35,3 +35,8 @@
 .ol-shell[data-mode=light] .ol-scale i{background:linear-gradient(90deg,#121321,#7b6f5b,#ffefbe)}
 .ol-method{margin-top:10px;max-width:830px}.ol-method p{margin-top:14px}
 @media(max-width:900px){.ol-body{grid-template-columns:1fr}.ol-side{border:0;border-top:1px solid #444;padding:16px}.ol-work{padding:10px}.ol-bar{gap:5px;padding:10px}.ol-shell button{font-size:12px;padding:10px}.ol-foot{flex-wrap:wrap}.ol-model{display:grid;grid-template-columns:1fr 1fr;column-gap:15px;align-items:center}.ol-model>*{grid-column:1/-1}.ol-model .ol-actions{grid-column:1}.ol-model .ol-tools{grid-column:2;margin:0}.ol-model .ol-numbers{margin:0 0 8px}}
+
+.ol-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin:24px 0}
+.ol-results div{border-top:2px solid currentColor;padding-top:12px;font:14px/1.5 var(--type)}
+.ol-results strong{display:block;font-size:clamp(20px,1.8vw,28px);margin:6px 0}
+.ol-shell[data-mode=retained] .ol-scale i{background:linear-gradient(90deg,#121321,#7b6f5b,#ffefbe)}
