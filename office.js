@@ -108,7 +108,10 @@
   const room=()=>rooms[selected];
   rooms.forEach((R,i)=>{calc(R);$('room').add(new Option(R.name,i))});
   const baseline=field.slice();
-  const value=i=>mode==='retained' ? (baseline[i] ? 2.2*field[i]/baseline[i] : 0) : field[i];
+  // Keep the colour scale fixed when lights change, including at zero.
+  const peak=baseline.reduce((a,b)=>Math.max(a,b),0);
+  const scale=2.2/Math.log1p(50*peak);
+  const value=i=>mode==='heat' ? scale*Math.log1p(50*field[i]) : mode==='retained' ? (baseline[i] ? 2.2*field[i]/baseline[i] : 0) : field[i];
   function draw(){
     const [x,y,w,h]=room().rect;
     const factor=zoom?Math.max((w+18)/W,(h+18)/H):1;
@@ -196,7 +199,7 @@
   };
   function changeView(next){
     mode=next;
-    $('max').textContent=mode==='retained'?'100% of original at each point':'Bright · relative';
+    $('max').textContent=mode==='heat'?'Peak · relative log scale':mode==='retained'?'100% of original at each point':'Bright · relative';
     shell.dataset.mode=mode;
     root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.view)));
     for(const sel of ['.ol-map','.ol-model','.ol-foot'])root.querySelector(sel).hidden=photo();
@@ -212,7 +215,7 @@
   root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>changeView(b.dataset.view));
   $('reset').onclick=()=>{
     rooms.forEach(R=>{R.dim=100;R.lights.forEach(l=>l.on=true);calc(R)});
-    zoom=false;selected=0;$('desk').checked=$('lines').checked=true;changeView('retained');
+    zoom=false;selected=0;$('desk').checked=$('lines').checked=true;changeView('heat');
   };
-  changeView('original');
+  changeView('heat');
 })();
